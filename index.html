@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Calculator</h2>
+
+    <input type="number" id="num1" placeholder="Enter number 1" />
+    <br /><br />
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">*</button>
+    <button onclick="calculate('/')">/</button>
+    <br /><br />
+
+    <input type="number" id="num2" placeholder="Enter number 2" />
+
+    <p id="result">Result:</p>
+    <script>
+      //   const firstName = prompt("Введите ваше имя:");
+      //   const lastName = prompt("Введите вашу фамилию:");
+
+      //   console.log("Пользователь:", "Hello" + " " + firstName + " " + lastName);
+
+      //   const userInput = prompt("Введите целое число:");
+      //   const number = Number(userInput);
+
+      //   if (number < 10) {
+      //     console.log("You entered a number smaller than 10");
+      //   } else {
+      //     console.log("You entered a big number");
+      //   }
+
+      //   const userInput = prompt("Введите целое число:");
+      //   const number = Number(userInput);
+
+      //   if (number < 10) {
+      //     console.log("You entered a number smaller than 10");
+      //   } else if (number > 10) {
+      //     console.log("You entered a big number");
+      //   } else {
+      //     console.error("Ошибка: Это не число, а слово!");
+      //   }
+
+      // const userInput = prompt("Введите целое число:");
+      // const number = Number(userInput);
+
+      // for (let i = 0; i < 10; i++) {
+      //   console.log(i);
+      // }
+      // const input = prompt("Введите число:");
+      // const userNumber = parseInt(input);
+
+      // for (let i = 0; i <= 10; i++) {
+      //   if (i === userNumber) {
+      //     console.log(i + " — это твое число!");
+      //   } else {
+      //     console.log(i);
+      //   }
+      // }
+
+      // const myColor = prompt(
+      //   "Введите название цвета (красный, синий, желтый, зеленый, фиолетовый или оранжевый):",
+      // ).toLowerCase();
+
+      // if (
+      //   myColor === "красный" ||
+      //   myColor === "синий" ||
+      //   myColor === "желтый"
+      // ) {
+      //   console.log(`${myColor} — это primary цвет!`);
+      // } else if (
+      //   myColor === "зеленый" ||
+      //   myColor === "фиолетовый" ||
+      //   myColor === "оранжевый"
+      // ) {
+      //   console.log(`${myColor} — это secondary цвет!`);
+      // } else {
+      //   console.log(
+      //     "Я не знаю такой цвет или это не первичный/вторичный цвет.",
+      //   );
+      // }
+
+      // function hello(name) {
+      //   console.log(`heeeelllooooo ${name} and welcome!`);
+      // }
+      // const Name = prompt("Как тебя зовут?");
+      // hello(Name);
+      // function hello(name) {
+      //   console.log(`Hello ${name}, and welcome!`);
+      // }
+
+      // let userName = prompt("What is your name?");
+      // hello(userName);
+      // function hello(name) {
+      //   var greeting;
+      //   if (name) {
+      //     greeting = `Hello ${name}, and welcome!`;
+      //   } else {
+      //     greeting = "You didn't give me a name";
+      //   }
+      //   return greeting;
+      // }
+
+      // function randomInt(min, max) {
+      //   return Math.floor(Math.random() * (max - min + 1)) + min;
+      // }
+
+      // var foods = ["cheese", "fruit", "chicken", "dessert", "candy"];
+      // function hospitality(name, gift) {
+      //   console.log(hello(name));
+
+      //   var randomGiftIndex = randomInt(0, gift.length - 1);
+
+      //   console.log(`${name}, would you like some ${gift[randomGiftIndex]}?`);
+      // }
+      // let userName = prompt("provide your name");
+      // hospitality(userName, foods);
+
+      // let name = prompt("What is your name?");
+      // hello(userName);
+      // function hello(name) {
+      //   var getting;
+      //   if (name) {
+      //     greeting = `Hello ${name}, and welcome!`;
+      //   } else {
+      //     greeting = "You didn't give me a name";
+      //   }
+      //   return greeting;
+      // }
+
+      function calculate(operator) {
+        let n1 = parseFloat(document.getElementById("num1").value);
+        let n2 = parseFloat(document.getElementById("num2").value);
+        let resText = document.getElementById("result");
+
+        if (isNaN(n1) || isNaN(n2)) {
+          resText.innerText = "error";
+          return;
+        }
+
+        let result;
+
+        switch (operator) {
+          case "+":
+            result = n1 + n2;
+            break;
+          case "-":
+            result = n1 - n2;
+            break;
+          case "*":
+            result = n1 * n2;
+            break;
+          case "/":
+            result = n2 !== 0 ? n1 / n2 : "error";
+            break;
+        }
+
+        resText.innerText = "result:" + result;
+      }
+    </script>
+  </body>
+</html>
